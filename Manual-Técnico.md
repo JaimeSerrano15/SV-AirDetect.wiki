@@ -43,4 +43,208 @@ La plataforma consta de dos páginas principales:
 
 ## 2.3. Visor Geográfico
 
-El visor geográfico presentado 
+El visor geográfico presentado en la pestaña *Map* fue construido gracias a Leaflet, utilizando el caso de estudio que se basa en la creación de un mapa coroplético, es decir, un tipo de mapa temático en donde las diferentes áreas del mismo se colorean en función de un elemento a analizar.
+
+Leaflet consta de múltiples funciones que hicieron posible el desarrollo de un mapa de ese estilo. A continuación se presentarán las funciones principales utilizadas para la construcción y renderización del mismo.
+
+### Inicialización del mapa
+```
+var map = L.map('map').setView([13.65, -89.17], 9);
+```
+### Función para actualizar el controlador de información departamental en el mapa
+
+```
+info.onAdd = function (map) {
+    this._div = L.DomUtil.create('div', 'info');
+    this.update();
+    return this._div;
+};
+```
+### Función para devolver la data respectiva a la capa anual y del compuesto seleccionado
+
+```
+const selectedLayer = (data) => {
+    //console.log(data);
+    const labels = mainLayer.split(" ");
+    const year_label = labels.length - 1;
+    console.log(labels);
+    return (data[`${labels[2]}_${labels[year_label]}`])
+};
+```
+
+### Función que actualiza el controlador de la información departamental para mostrar los datos de la capa seleccionada
+
+```
+info.update = function (props) {
+    const selLayer = props && selectedLayer(props);
+    this._div.innerHTML = `<h4>${mainLayer}</h4>` +  (props ?
+        '<b>' + props.name + '</b><br />' + (selLayer ? selLayer : 'X') + ' μg / m<sup>3</sup>' : 'Coloque el cursor sobre el Departamento');
+};
+
+```
+
+### Función que devuelve el color relacionado al rango que se encuentra el compuesto analizado
+
+```
+function getColor(d) {
+    console.log(d);
+    return d >= 150  ? '#be21cc' :
+        d >= 100  ? '#941f04' :
+        d >= 50  ? '#e0570d' :
+        d >= 20   ? '#dade0b' :
+        d >= 0   ? '#0d99a3' : '#FFEDA0';
+}
+```
+### Funciones para resaltar el departamento el cual se encuentra seleccionado
+
+```
+function style({properties}) {
+    return {
+        weight: 2,
+        opacity: 1,
+        color: 'white',
+        dashArray: '3',
+        fillOpacity: 0.7,
+        fillColor: getColor(selectedLayer(properties))
+    };
+}
+
+function highlightFeature(e) {
+    var layer = e.target;
+
+    layer.setStyle({
+        weight: 5,
+        color: '#666',
+        dashArray: '',
+        fillOpacity: 0.7
+    });
+
+    if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+        layer.bringToFront();
+    }
+
+    info.update(layer.feature.properties);
+}
+
+function resetHighlight(e) {
+    geojson.resetStyle(e.target);
+    info.update();
+}
+
+function zoomToFeature(e) {
+    map.fitBounds(e.target.getBounds());
+}
+function onEachFeature(feature, layer) {
+    layer.on({
+        mouseover: highlightFeature,
+        mouseout: resetHighlight,
+        click: zoomToFeature
+    });
+}
+```
+### Extrayendo la información del archivo geoJSON y asignando la capa seleccionada por el usuario
+
+```
+geojson = L.geoJson(departamentos, {
+    style: style,
+    onEachFeature: onEachFeature
+}).addTo(map);
+
+map.on("baselayerchange", ({layer}) => {
+    mainLayer = document.querySelector("input[class=leaflet-control-layers-selector]:checked + span")
+    .innerHTML.trim();
+    layer.setStyle(style);
+});
+
+geoAux = L.geoJson(departamentos, {
+    style: style,
+    onEachFeature: onEachFeature
+});
+```
+
+### Agregando selector de años y compuestos
+
+```
+for (let year = 2018; year <= 2022; year++) {
+    years_labels.push({
+        label: `${year}`,
+        collapsed: true,
+        children: [
+            {label: `Nivel de Ozono ${year}`, layer: geoAux},
+            {label: `Nivel de Particula Fina ${year}`, layer: geoAux},
+            {label: `Nivel de Materia Particulada ${year}`, layer: geoAux},
+            {label: `Nivel de Monoxido de Carbono ${year}`, layer: geoAux},
+        ],
+    });
+}
+
+L.control.layers.tree(years_labels).addTo(map);
+
+```
+
+### Agregando leyenda de rangos
+
+```
+var legend = L.control({position: 'bottomleft'});
+
+legend.onAdd = function (map) {
+
+    let div = L.DomUtil.create('div', 'info legend');
+    let grades = [0, 20, 50, 100, 150, 250];
+    let labels = ["<h3><strong>Rangos</Strong></h3><br>"];
+    let colors = ["#0d99a3","#dade0b","#e0570d","#941f04","#be21cc","#3d0342"]
+    let from, to;
+
+    for (let i = 0; i < grades.length - 1; i++) {
+        from = grades[i];
+        to = grades[i + 1];
+
+        labels.push(
+            `<i class="material-icons icon" style="font-size:25px;color:${colors[i]};text-shadow:2px 2px 4px #000000;">cloud</i>`
+            + "<p> " + from + (to ? ' &ndash; ' + to : '+') + "</p> " + " <br> ");
+    }
+
+    div.innerHTML = labels.join('');
+    return div;
+};
+
+legend.addTo(map);
+
+```
+
+### Agregando leyenda de escalas
+
+```
+let legend_scale = L.control({ position: "bottomright"});
+
+legend_scale.onAdd = (map) => {
+    let div = L.DomUtil.create('div', 'info legend_scale');
+    let labels = ['<h3><strong>Escala de Calidad de Aire</Strong></h3><br>'];
+
+    labels.push(
+        "<span> " +
+        "Excelente" +
+        "</span> " +
+        "<span> " +
+        "Buena" +
+        "</span> " +
+        "<span> " +
+        "Mala" +
+        "</span> " +
+        "<span> " +
+        "Poco Saludable" +
+        "</span> " +
+        "<span> " +
+        "Muy Poco Saludable" +
+        "</span> " +
+        "<span> " +
+        "Peligrosa" +
+        "</span>"
+    );
+    div.innerHTML = labels.join("<br>");
+
+    return div;
+};
+
+legend_scale.addTo(map);
+```
