@@ -19,6 +19,9 @@ Para la versión 1.0. de Air Detect, se tuvieron en cuenta las siguientes fuente
 - [IQAir](https://www.iqair.com/el-salvador/san-salvador)
 - [Plume Labs - Air Report](https://air.plumelabs.com/air-quality-in-San%20Salvador-f2c9)
 - [Datos Macro](https://datosmacro.expansion.com/energia-y-medio-ambiente/emisiones-co2/el-salvador)
+- [Centro de Información y Documentación del MARN](https://cidoc.marn.gob.sv/resultados/)
+- [IndexMundi](https://www.indexmundi.com/es/datos/el-salvador/indicador/EN.ATM.PM25.MC.M3)
+- [AQI](https://www.aqi.in/dashboard/El-Salvador/san-salvador/San-Salvador)
 
 En base a todos estos repertorios de información se hizo un compilado de la misma para así obtener la información que sería utilizada para construir archivo que contiene el modelo de la capa geográfica que contiene los datos relacionados a los elementos a analizar, el año de análisis y el valor obtenido.
 
