@@ -61,7 +61,7 @@ observar
 ### 4. Rangos 📍....📍
 
 <p align="center">
-    <img src="" width="600" alt="range" >
+    <img src="https://i.imgur.com/qG2beOo.png" width="100" alt="range" >
 </p>
 
 ### 5. Filtros 🖱️
