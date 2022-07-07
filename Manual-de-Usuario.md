@@ -1,4 +1,3 @@
-# Manual de Usuario
 ## INTRODUCCIÓN
 
 ### 1. Descripción
