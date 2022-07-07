@@ -33,11 +33,15 @@ información de en qué consiste el sitio, así como la importancia
 de conocer la calidad del aire, y en qué consiste la calidad del
 aire.
 
+![home_page](https://i.imgur.com/CmEEfUA.png)
+
 ### 2. MAP
 Usando la barra de navegación, podrá acceder a la página Map,
 la cual contiene la funcionalidad del sitio. En esta página, puede
 mover su mouse sobre los departamentos para obtener
 información de la calidad del aire.
+
+![map_page](https://i.imgur.com/54MfdMq.png)
 
 ### 3. MAP
 En la misma pantalla puede seleccionar el recuadro superior
@@ -45,7 +49,20 @@ derecho, el cual permite mostrar los niveles históricos de los
 pasados años y el nivel del tipo de partícula que se desea
 observar.
 
+![map_selected](https://i.imgur.com/oo5CFEx.png)
+
+
+![range](blob:https://imgur.com/ba40b304-d336-4839-ad71-27e14a9bdf68)
+
+![select_layer](https://i.imgur.com/Lyusldq.png)
+
+![escale](https://i.imgur.com/EXWkzHp.png)
+
+![info_legend](https://i.imgur.com/XbXF9l8.png)
+
 ### 4. MAP
 Desplazándose hacia abajo en esta pantalla mostrará las gráficas
 de comparación de partículas en el aire a nivel nacional, siempre
 con la opción de revisar datos históricos recientes.
+
+![diagram](https://i.imgur.com/zwiOkHd.png)
