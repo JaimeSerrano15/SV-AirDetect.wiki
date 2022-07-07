@@ -1,22 +1,7 @@
 # Manual de Usuario
 ## INTRODUCCIÓN
 
-### 1. Objetivos
-- Construir una plataforma web que se encargue de presentar de
-una manera gráfica el nivel de la calidad del aire a lo largo de
-todo el territorio salvadoreño, con el fin de cocientizar sobre su
-importancia y efecto sobre la población.
-- Identificar los diferentes tipos de elementos contaminantes que
-se encuentran en el medio ambiente y las consecuencias que
-estos pueden llegar a tener en la salud de las personas.
-- Distinguir de una manera gráfica y amigable el nivel de
-elementos contaminantes presentes en cada departamento de El
-Salvador.
-- Representar gráficamente el cambio del nivel de los diferentes
-elementos contaminantes dentro del territorio salvadoreño en
-relación a años anteriores y la actualidad.
-
-### 2. Descripción
+### 1. Descripción
 AirDetect es una plataforma web utilizada para analizar la
 calidad del aire en las diferentes zonas del país, y ya que esta
 información varía cada año, el objetivo es hacer predicciones de
@@ -26,43 +11,94 @@ empeorando o mejorando su calidad, y poderlo relacionar con
 posibles causantes y/o productores de dicha contaminación
 ambiental.
 
+### 2. Objetivos
+✅ Construir una plataforma web que se encargue de presentar de
+una manera gráfica el nivel de la calidad del aire a lo largo de
+todo el territorio salvadoreño, con el fin de concientizar sobre su
+importancia y efecto sobre la población.  
+
+✅ Identificar los diferentes tipos de elementos contaminantes que
+se encuentran en el medio ambiente y las consecuencias que
+estos pueden llegar a tener en la salud de las personas.  
+
+✅ Distinguir de una manera gráfica y amigable el nivel de
+elementos contaminantes presentes en cada departamento de El
+Salvador.  
+
+✅ Representar gráficamente el cambio del nivel de los diferentes
+elementos contaminantes dentro del territorio salvadoreño en
+relación a años anteriores y la actualidad.
+
+
 ## OPCIONES DEL SISTEMA
-### 1. HOME
-Al ingresar se encontrará en la página Home, donde podrá leer
-información de en qué consiste el sitio, así como la importancia
-de conocer la calidad del aire, y en qué consiste la calidad del
-aire.
+### 1. HOME 🏠
+Al ingresar al sitio, lo primero que se encontrará es la página Home donde podrá leer
+información general del sitio, como en qué consiste el aplicativo, en qué consiste la calidad del
+aire, y la importancia de esta, acceso a las otras secciones del aplicativo en la barra de navegación, entre otras.
+<p align="center">
+    <img src="https://i.imgur.com/CmEEfUA.png" width="600" alt="map_page" >
+</p>
 
-![home_page](https://i.imgur.com/CmEEfUA.png)
+### 2. Mapa 🗺
+Usando la barra de navegación se puede acceder a la página Map,
+la cual contiene la funcionalidad del sitio. En esta página podemos ver el mapa de El Salvador y podemos
+mover el mouse sobre cada uno los departamentos para obtener información sobre la calidad del aire en el mismo, acompañado de rangos, escala de calidad del aire y filtros para ver más información.
 
-### 2. MAP
-Usando la barra de navegación, podrá acceder a la página Map,
-la cual contiene la funcionalidad del sitio. En esta página, puede
-mover su mouse sobre los departamentos para obtener
-información de la calidad del aire.
+<p align="center">
+    <img src="https://i.imgur.com/54MfdMq.png" width="600" alt="map_page" >
+</p>
 
-![map_page](https://i.imgur.com/54MfdMq.png)
 
-### 3. MAP
-En la misma pantalla puede seleccionar el recuadro superior
+### 3. Niveles históricos 🕰
+🗺 En la misma pantalla puede seleccionar el recuadro superior
 derecho, el cual permite mostrar los niveles históricos de los
 pasados años y el nivel del tipo de partícula que se desea
-observar.
+observar
 
-![map_selected](https://i.imgur.com/oo5CFEx.png)
+<p align="center">
+    <img src="https://i.imgur.com/oo5CFEx.png" width="600" alt="map_selected" >
+</p>
+
+### 4. Rangos 📍....📍
+
+<p align="center">
+    <img src="" width="600" alt="range" >
+</p>
+
+### 5. Filtros 🖱️
+
+🗺 Se despliegan los filtros correspondientes a 4 
+niveles diferentes: Nivel de ozono, nivel de partícula fina, nivel de 
+materia particulada, y el nivel de monóxido de carbono para el 
+año actual y los años anteriores para poder hacer una comparación 
+de la variación de estos con el paso de los años.
+<p align="center">
+    <img src="https://i.imgur.com/Lyusldq.png" width="600" alt="select_layer" >
+</p>
+
+### 6. Escala de calidad del aire 🟡🟠🟢🔴
+🗺 En esta misma pantalla en la parte inferior encontraremos la 
+escala de la calidad del aire la cual se ha clasificado como: Excelente, 
+Bueno, malo, poco saludable, muy poco saludable y peligrosa e igualmente 
+podemos ver el color que se le ha asignado a cada una de estas.
+
+<p align="center">
+    <img src="https://i.imgur.com/EXWkzHp.png" width="600" alt="escale" >
+</p>
 
 
-![range](blob:https://imgur.com/ba40b304-d336-4839-ad71-27e14a9bdf68)
+🗺 Y según el filtro que se haya aplicado previamente, lo que observaremos
+es que al seleccionar alguno de los departamentos veremos el color que le 
+corresponde según esta escala de calidad del aire dado el año y el tipo de 
+nivel que se haya seleccionado.
+<p align="center">
+    <img src="https://i.imgur.com/XbXF9l8.png" width="600" alt="info_legend" >
+</p>
 
-![select_layer](https://i.imgur.com/Lyusldq.png)
-
-![escale](https://i.imgur.com/EXWkzHp.png)
-
-![info_legend](https://i.imgur.com/XbXF9l8.png)
-
-### 4. MAP
+### 7. Gráficas 📊
 Desplazándose hacia abajo en esta pantalla mostrará las gráficas
 de comparación de partículas en el aire a nivel nacional, siempre
 con la opción de revisar datos históricos recientes.
-
-![diagram](https://i.imgur.com/zwiOkHd.png)
+<p align="center">
+    <img src="https://i.imgur.com/zwiOkHd.png" width="600" alt="diagram" >
+</p>
