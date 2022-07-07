@@ -58,13 +58,7 @@ observar
     <img src="https://i.imgur.com/oo5CFEx.png" width="600" alt="map_selected" >
 </p>
 
-### 4. Rangos 📍....📍
-
-<p align="center">
-    <img src="https://i.imgur.com/qG2beOo.png" width="100" alt="range" >
-</p>
-
-### 5. Filtros 🖱️
+### 4. Filtros 🖱️
 
 🗺 Se despliegan los filtros correspondientes a 4 
 niveles diferentes: Nivel de ozono, nivel de partícula fina, nivel de 
@@ -75,7 +69,7 @@ de la variación de estos con el paso de los años.
     <img src="https://i.imgur.com/Lyusldq.png" width="600" alt="select_layer" >
 </p>
 
-### 6. Escala de calidad del aire 🟡🟠🟢🔴
+### 5. Escala de calidad del aire 🟡🟠🟢🔴
 🗺 En esta misma pantalla en la parte inferior encontraremos la 
 escala de la calidad del aire la cual se ha clasificado como: Excelente, 
 Bueno, malo, poco saludable, muy poco saludable y peligrosa e igualmente 
@@ -85,7 +79,6 @@ podemos ver el color que se le ha asignado a cada una de estas.
     <img src="https://i.imgur.com/EXWkzHp.png" width="600" alt="escale" >
 </p>
 
-
 🗺 Y según el filtro que se haya aplicado previamente, lo que observaremos
 es que al seleccionar alguno de los departamentos veremos el color que le 
 corresponde según esta escala de calidad del aire dado el año y el tipo de 
@@ -93,6 +86,16 @@ nivel que se haya seleccionado.
 <p align="center">
     <img src="https://i.imgur.com/XbXF9l8.png" width="600" alt="info_legend" >
 </p>
+
+### 6. Rangos 📍....📍
+🗺 De igual manera se pueden observar los rangos en los que se evalúa la calidad 
+del aire para ver dentro de qué numero debe de encontrarse para entrar en cualquiera 
+de las categorías en la escala de la misma.
+
+<p align="center">
+    <img src="https://i.imgur.com/qG2beOo.png" width="100" alt="range" >
+</p>
+
 
 ### 7. Gráficas 📊
 Desplazándose hacia abajo en esta pantalla mostrará las gráficas
